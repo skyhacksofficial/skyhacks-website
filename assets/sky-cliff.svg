@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 615">
+  <defs>
+    <linearGradient id="rock" x2=".91" y2=".3">
+      <stop stop-color="#c89656"/><stop offset=".46" stop-color="#e4b970"/><stop offset="1" stop-color="#f3d68a"/>
+    </linearGradient>
+    <linearGradient id="grass" x2=".24" y2="1">
+      <stop stop-color="#b4d37d"/><stop offset=".68" stop-color="#80ad64"/><stop offset="1" stop-color="#679455"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#f9de9c"/><stop offset="1" stop-color="#e5b471"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 91c31-5 71-6 124 8l22 40-3 113 45 35 48 14 13 76 64 20 33 98 26 9 18 111H0Z" fill="url(#rock)"/>
+  <path d="M129 119l22 57-12 84 42 30 31 5-22 116 47 85 32 119h-91l-15-90-34-23-16-112 2-69-32-22 11-123zM291 401l38 31 14 65 34 19 13 99h-63l-14-98-32-39z" fill="url(#face)"/>
+  <path d="M34 119l15 45-13 96 24 47-10 138 22 62 10 108H24l4-91-24-55V274l17-58-10-68zM177 296l16 19-20 102 27 43 4 55-17 45 6 55h-33l5-58-12-51-8-77zM254 425l13 24-9 57 14 42 18 67h-31l-10-57-21-38 10-69z" fill="#ab864f" opacity=".27"/>
+  <path d="M0 78c27-16 40-22 62-15 13-10 34-13 53-5 25-2 35 12 39 22 22 8 32 23 25 37-7 13-28 16-42 12-10 13-24 15-43 9-19 11-51 6-69 2L0 147Z" fill="url(#grass)"/>
+  <path d="M0 89c37-15 71-13 110-9 17 2 39 10 45 19-23-4-49-8-81-5-22-1-46 7-74 18z" fill="#c9df8b" opacity=".7"/>
+  <path d="M63 299c27-19 57-24 83-17 13-13 30-17 50-9 32-6 53 9 60 24 22 10 20 34 1 42-12 6-23 3-31 3-15 13-48 9-63 0-21 9-45 7-57-1-22 1-54-17-43-42Z" fill="url(#grass)"/>
+  <path d="M76 306c27-19 63-18 90-14 23-12 52-7 79 12-25-1-54-5-77 2-26-6-60-6-92 0Z" fill="#bad783" opacity=".72"/>
+  <path d="M169 413c22-21 42-25 62-19 26-16 52-11 70 0 27-3 58 11 64 31 6 18-18 25-28 26-18 13-51 8-70-1-20 8-32 4-41 0-24 5-67-15-57-37Z" fill="url(#grass)"/>
+  <path d="M310 530c16-12 34-16 47-10 15-11 40-9 58 6 13 5 22 20 15 33-13 8-19 8-31 6-19 12-38 6-50 0-25 2-49-17-39-35Z" fill="url(#grass)"/>
+  <path d="M17 107l-2-20m1 19 9-12m86 16 5-22m-5 19-6-9m98 228 7-18m-7 19-5-10m112 90 4-12" fill="none" stroke="#618f57" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M33 105h9m95 4h6m-12 6h6m51 203h7m37 5h7m51 106h8m87 114h7" stroke="#f4ebad" stroke-width="2.25" stroke-linecap="round"/>
+</svg>
