@@ -444,14 +444,35 @@ h2 {
   position: absolute;
   pointer-events: none;
 }
-.hero-photo {
+.hero-media {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#campus-outline);
+}
+.hero-photo, .hero-dither {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.hero-photo {
   object-fit: cover;
   object-position: 55% 43%;
-  clip-path: url(#campus-outline);
+}
+.hero-dither {
+  opacity: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: url("assets/campus-dither.png") 55% 43% / cover no-repeat;
+  mask-image: radial-gradient(circle at var(--dither-x, 50%) var(--dither-y, 50%), #000 0 2.75rem, #000c 5rem, transparent clamp(6.8rem, 13vw, 12rem));
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero-dither {
+    transition: opacity 240ms ease;
+  }
+  .hero-media[data-dither-active]:hover .hero-dither {
+    opacity: 0.94;
+  }
 }
 .hero-content {
   position: absolute;
@@ -521,6 +542,13 @@ h2 {
 .hero-apply {
   position: absolute;
   inset: auto auto 0 0;
+  z-index: 1;
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  border-radius: 3rem;
+}
+.hero-apply > .action {
   gap: clamp(0.55rem, 1.7cqi, 1.7rem);
   min-height: clamp(2.75rem, 4.7cqi, 4.1rem);
   padding-inline: clamp(0.8rem, 1.75cqi, 1.75rem);
@@ -530,7 +558,7 @@ h2 {
   font-size: clamp(0.875rem, 1.28cqi, 1.15rem);
   white-space: nowrap;
 }
-.hero-apply:is(:hover, :focus-visible) {
+.hero-apply:is(:hover, :focus-visible) > .action {
   background: var(--accent);
 }
 .hero-apply .link-arrow {
@@ -540,6 +568,32 @@ h2 {
 }
 .hero-apply:is(:hover, :focus-visible) .link-arrow {
   transform: translateX(0.14rem) rotate(0);
+}
+.hero-apply:focus-visible {
+  outline: none;
+}
+.hero-apply:focus-visible > .action {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-apply::before {
+    position: absolute;
+    inset: -3.3rem -4.6rem 0 0;
+    border-radius: 3.5rem;
+    content: "";
+    pointer-events: none;
+  }
+  .hero-apply:hover::before {
+    pointer-events: auto;
+  }
+  .hero-apply:is(:hover, :focus-visible) > .action {
+    transform: translate(clamp(2.45rem, 6cqi, 5.4rem), clamp(-3.2rem, -3.5cqi, -1.8rem));
+    box-shadow: 0 0.28rem 1.3rem #05262d42;
+  }
+  .hero-apply > .action {
+    transition: transform 400ms cubic-bezier(.2,.75,.25,1), background-color 220ms ease, box-shadow 280ms ease;
+  }
 }
 .header-apply:active, .action:active {
   transform: scale(0.97);
@@ -1220,7 +1274,7 @@ h2 {
     row-gap: clamp(1rem, 3svh, 1.55rem);
     aspect-ratio: auto;
   }
-  .hero-content, .hero-emblem, .hero-apply, .hero-photo {
+  .hero-content, .hero-emblem, .hero-apply, .hero-media {
     position: relative;
     inset: auto;
   }
@@ -1235,12 +1289,19 @@ h2 {
     grid-row: 1;
     width: 100%;
   }
-  .hero-photo {
+  .hero-media {
     grid-column: 1 / -1;
     grid-row: 2;
-    object-position: 53% 43%;
+    overflow: hidden;
     border-radius: clamp(1.4rem, 4.5cqi, 2.75rem);
     clip-path: none;
+    align-self: stretch;
+  }
+  .hero-photo {
+    object-position: 53% 43%;
+  }
+  .hero-dither {
+    background-position: 53% 43%;
   }
   .hero-apply {
     grid-column: 1 / -1;
