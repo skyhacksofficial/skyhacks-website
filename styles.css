@@ -173,6 +173,12 @@
     white-space: nowrap;
     border-width: 0;
   }
+  .block {
+    display: block;
+  }
+  .resize {
+    resize: both;
+  }
 }
 :root {
   color-scheme: light;
@@ -187,7 +193,7 @@
   --draft: #9cd1d8;
   --gutter: clamp(1.125rem, 6vw, 6rem);
   --font-sans: Inter, "Helvetica Neue", sans-serif;
-  --section-gap: clamp(4.25rem, 8vw, 8rem);
+  --section-gap: clamp(5.75rem, 12vw, 12.5rem);
 }
 html {
   scroll-padding-block-start: 6.25rem;
@@ -206,7 +212,8 @@ h1, h2 {
   letter-spacing: -0.047em;
 }
 h2 {
-  font-size: clamp(2.25rem, 4.35vw, 4.15rem);
+  font-size: clamp(2.3rem, 4.1vw, 4.15rem);
+  line-height: 1.07;
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -230,6 +237,36 @@ h2 {
 }
 .skip-link:focus {
   clip-path: none;
+}
+.sound-control {
+  position: fixed;
+  z-index: 2;
+  inset: auto clamp(0.75rem, 2vw, 1.75rem) max(0.75rem, env(safe-area-inset-bottom)) auto;
+}
+.sound-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid #cbdee0;
+  border-radius: 2rem;
+  background: #fff;
+  box-shadow: 0 0.18rem 0.8rem #123e461a;
+  font-size: 0.8rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+.sound-toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.sound-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 .site-header {
   position: fixed;
@@ -519,7 +556,7 @@ h2 {
   text-underline-offset: 0.22em;
 }
 .home-content {
-  padding-block: clamp(7.65rem, 9vw, 9.75rem) var(--section-gap);
+  padding-block: clamp(8.25rem, 13vw, 12rem) var(--section-gap);
 }
 .about-statement {
   max-width: 27ch;
@@ -544,19 +581,32 @@ h2 {
   font-size: clamp(1.02rem, 1.7vw, 1.22rem);
 }
 .hackathon-story, .build-story {
+  margin-block-start: var(--section-gap);
+  border-top: 1px solid var(--border);
+}
+.hackathon-story {
+  min-height: max(62rem, 154svh);
+}
+.collaboration-stage, .build-story {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
-  gap: clamp(1.45rem, 5.5vw, 5.4rem);
-  margin-block-start: var(--section-gap);
-  padding-block-start: clamp(1.85rem, 3.8vw, 3.75rem);
-  border-top: 1px solid var(--border);
+  gap: clamp(1.75rem, 6vw, 6rem);
+  padding-block-start: clamp(2.25rem, 5vw, 5rem);
+}
+.collaboration-stage {
+  position: sticky;
+  top: clamp(4.8rem, 13svh, 7.5rem);
+}
+.build-story {
+  min-height: min(55svh, 34rem);
 }
 .story-copy p {
   max-width: 42ch;
-  margin-block-start: 1.1rem;
+  margin-block-start: 1.45rem;
   color: var(--muted-foreground);
-  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
 }
 .cursor-demo {
   position: relative;
@@ -840,14 +890,14 @@ h2 {
   .hero-emblem {
     animation: scroll-arrival 690ms 90ms cubic-bezier(.2,.75,.25,1) both;
   }
-  [data-revealed]:not(:focus-within) {
-    animation: scroll-arrival 570ms cubic-bezier(.2,.75,.25,1) both;
+  :is([data-scene="sponsorship"], [data-scene="details"], [data-scene="faq"])[data-active="true"] .section-heading {
+    animation: scroll-arrival 920ms cubic-bezier(.18,.75,.24,1) both;
   }
   .about-statement[data-in-view="true"] {
-    animation: about-focus 650ms cubic-bezier(.22,.72,.24,1) both;
+    animation: about-focus 720ms cubic-bezier(.22,.72,.24,1) both;
   }
   .about-statement[data-in-view="true"] mark {
-    animation: about-highlight 680ms 220ms ease both;
+    animation: about-highlight 540ms 720ms ease both;
   }
   .cursor-word {
     transition: background-color 260ms ease, border-color 260ms ease;
@@ -860,13 +910,10 @@ h2 {
   }
   .team-comment > span {
     display: inline-block;
-    animation: scroll-arrival 240ms ease both;
+    animation: scroll-arrival 420ms cubic-bezier(.2,.75,.25,1) both;
   }
-  .typing-caret {
+  .terminal[data-playing="true"] .typing-caret {
     animation: caret-pulse 850ms steps(1) infinite;
-  }
-  .terminal-progress, .terminal-ready {
-    animation: scroll-arrival 240ms ease both;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -877,7 +924,7 @@ h2 {
 @keyframes scroll-arrival {
   from {
     opacity: 0.3;
-    transform: translateY(0.55rem);
+    transform: translateY(0.85rem);
   }
 }
 @keyframes about-focus {
@@ -1243,7 +1290,7 @@ h2 {
   .header-sponsor .icon-swap-content {
     gap: 0;
   }
-  .editorial-section, .inner-layout, .hackathon-story, .build-story {
+  .editorial-section, .inner-layout, .collaboration-stage, .build-story {
     grid-template-columns: minmax(0, 1fr);
   }
   .footer-top {
@@ -1251,6 +1298,24 @@ h2 {
   }
   .footer-brand {
     grid-column: 1 / -1;
+  }
+}
+@media (max-height: 36rem) {
+  .collaboration-stage {
+    position: relative;
+    top: auto;
+  }
+  .hackathon-story {
+    min-height: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hackathon-story {
+    min-height: 0;
+  }
+  .collaboration-stage {
+    position: relative;
+    top: auto;
   }
 }
 @media (max-width: 22rem) {
