@@ -449,6 +449,12 @@ h2 {
   inset: 0;
   clip-path: url(#campus-outline);
 }
+@supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+  .hero-media {
+    --notch-extension: 0%;
+    clip-path: shape( from 59.5% 0, hline to 75.2%, curve to 78.7% 6.9% with 78.7% 0, vline to 28.7%, curve to 83.2% 35.9% with 78.7% 35.9%, hline to 96.5%, curve to 100% 42.5% with 100% 35.9%, vline to 93%, curve to 96.4% 100% with 100% 100%, hline to calc(20.3% + var(--notch-extension)), curve to calc(17% + var(--notch-extension)) 93.5% with calc(17% + var(--notch-extension)) 100%, curve to calc(12.2% + var(--notch-extension)) 84.1% with calc(17% + var(--notch-extension)) 84.1%, hline to 3.6%, curve to 0 77.1% with 0 84.1%, vline to 35.4%, curve to 3.6% 28.6% with 0 28.6%, hline to 51.6%, curve to 55.4% 21.1% with 55.4% 28.6%, vline to 7.7%, curve to 59.5% 0 with 55.4% 0, close );
+  }
+}
 .hero-photo, .hero-dither {
   position: absolute;
   inset: 0;
@@ -464,14 +470,15 @@ h2 {
   pointer-events: none;
   image-rendering: pixelated;
   background: url("assets/campus-dither.png") 55% 43% / cover no-repeat;
-  mask-image: radial-gradient(circle at var(--dither-x, 50%) var(--dither-y, 50%), #000 0 2.75rem, #000c 5rem, transparent clamp(6.8rem, 13vw, 12rem));
+  --dither-radius: clamp(8.5rem, 16.5vw, 15rem);
+  mask-image: radial-gradient(circle at var(--dither-x, 50%) var(--dither-y, 50%), #000 0 calc(var(--dither-radius) * 0.42), #000e calc(var(--dither-radius) * 0.58), #0007 calc(var(--dither-radius) * 0.82), transparent var(--dither-radius));
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .hero-dither {
-    transition: opacity 240ms ease;
+    transition: opacity 310ms cubic-bezier(.2,.75,.25,1);
   }
-  .hero-media[data-dither-active]:hover .hero-dither {
-    opacity: 0.94;
+  .hero-media[data-dither-active] .hero-dither {
+    opacity: 1;
   }
 }
 .hero-content {
@@ -549,7 +556,7 @@ h2 {
   border-radius: 3rem;
 }
 .hero-apply > .action {
-  gap: clamp(0.55rem, 1.7cqi, 1.7rem);
+  gap: clamp(0.55rem, 1.35cqi, 1.25rem);
   min-height: clamp(2.75rem, 4.7cqi, 4.1rem);
   padding-inline: clamp(0.8rem, 1.75cqi, 1.75rem);
   border-radius: 3rem;
@@ -559,7 +566,7 @@ h2 {
   white-space: nowrap;
 }
 .hero-apply:is(:hover, :focus-visible) > .action {
-  background: var(--accent);
+  background: #cbeef2;
 }
 .hero-apply .link-arrow {
   width: 1.15em;
@@ -567,7 +574,7 @@ h2 {
   transform: rotate(-45deg);
 }
 .hero-apply:is(:hover, :focus-visible) .link-arrow {
-  transform: translateX(0.14rem) rotate(0);
+  transform: rotate(0);
 }
 .hero-apply:focus-visible {
   outline: none;
@@ -575,25 +582,6 @@ h2 {
 .hero-apply:focus-visible > .action {
   outline: 2px solid var(--accent-ink);
   outline-offset: 4px;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero-apply::before {
-    position: absolute;
-    inset: -3.3rem -4.6rem 0 0;
-    border-radius: 3.5rem;
-    content: "";
-    pointer-events: none;
-  }
-  .hero-apply:hover::before {
-    pointer-events: auto;
-  }
-  .hero-apply:is(:hover, :focus-visible) > .action {
-    transform: translate(clamp(2.45rem, 6cqi, 5.4rem), clamp(-3.2rem, -3.5cqi, -1.8rem));
-    box-shadow: 0 0.28rem 1.3rem #05262d42;
-  }
-  .hero-apply > .action {
-    transition: transform 400ms cubic-bezier(.2,.75,.25,1), background-color 220ms ease, box-shadow 280ms ease;
-  }
 }
 .header-apply:active, .action:active {
   transform: scale(0.97);
@@ -624,7 +612,7 @@ h2 {
 .about-statement mark {
   padding-inline: 0.105em;
   border-radius: 0.14em;
-  background: var(--accent-soft);
+  background: var(--accent);
   color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -1259,6 +1247,23 @@ h2 {
   .nav-link:hover .nav-letter-track {
     transform: translateY(-50%);
     transition-delay: var(--swap-delay);
+  }
+}
+@media (min-width: 54.001rem) and (prefers-reduced-motion: no-preference) {
+  .hero-media {
+    transition: clip-path 460ms cubic-bezier(.22,.76,.24,1);
+  }
+  .hero-apply > .action {
+    transition: transform 460ms cubic-bezier(.22,.76,.24,1), background-color 230ms ease;
+  }
+  .hero:has(.hero-apply:is(:hover, :focus-visible)) .hero-media {
+    --notch-extension: 2.5%;
+  }
+  .hero-apply:is(:hover, :focus-visible) > .action {
+    transform: translateX(clamp(0.3rem, 0.65cqi, 0.7rem));
+  }
+  .hero-apply:is(:hover, :focus-visible) .link-arrow {
+    transform: translateX(0.11rem) rotate(0);
   }
 }
 @media (max-width: 54rem) {
