@@ -1,4 +1,5 @@
 /*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -165,6 +166,10 @@
   .resize {
     resize: both;
   }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
 }
 :root {
   color-scheme: light;
@@ -229,7 +234,7 @@ h2 {
   color: var(--foreground);
   background: white;
 }
-.site-header::before, .site-header::after {
+.site-header::before {
   position: absolute;
   inset: 0 0 auto;
   height: 100%;
@@ -247,20 +252,29 @@ h2 {
 .site-header[data-scrolled]::before {
   opacity: 1;
 }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header::before, .site-header::after {
-    height: calc(100% + 1.1rem);
+.progressive-blur {
+  display: none;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and ((mask-image: linear-gradient(#000, #0000)) or (-webkit-mask-image: linear-gradient(#000, #0000))) {
+  .site-header::before, .progressive-blur {
+    height: calc(100% + clamp(1.9rem, 4.7svh, 3.3rem));
   }
   .site-header::before {
-    background: linear-gradient(#ffffffdf, #ffffffce 66%, #fff0);
+    background: linear-gradient(#ffffffed, #ffffffd1 45%, #ffffff6e 72%, #fff0);
   }
-  .site-header::after {
-    -webkit-backdrop-filter: blur(20px) saturate(1.1);
-    backdrop-filter: blur(20px) saturate(1.1);
-    -webkit-mask-image: linear-gradient(#000 0%, #000 57%, #0009 79%, transparent);
-    mask-image: linear-gradient(#000 0%, #000 57%, #0009 79%, transparent);
+  .progressive-blur {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    pointer-events: none;
   }
-  .site-header[data-scrolled]::after {
+  .progressive-blur > span {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .site-header[data-scrolled] .progressive-blur > span {
     opacity: 1;
   }
 }
@@ -346,6 +360,28 @@ h2 {
 }
 .site-header[data-scrolled] .header-apply:hover {
   background: var(--accent-hover);
+}
+.icon-swap-content {
+  --icon-gap: 0.42rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  white-space: nowrap;
+}
+.icon-swap-leading, .icon-swap-trailing {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.05em;
+  overflow: hidden;
+}
+.icon-swap-leading .link-arrow, .icon-swap-trailing .link-arrow {
+  max-width: none;
+}
+.icon-swap-trailing {
+  inline-size: 0;
+  margin-inline-start: calc(-1 * var(--icon-gap));
+  opacity: 0;
 }
 .site-nav {
   position: relative;
@@ -783,8 +819,24 @@ h2 {
   html {
     scroll-behavior: smooth;
   }
-  .site-header::before, .site-header::after {
+  .site-header::before, .progressive-blur > span {
     transition: opacity 240ms ease;
+  }
+  .icon-swap-leading, .icon-swap-trailing {
+    transition-property: inline-size, margin, opacity, transform;
+    transition-duration: 320ms;
+    transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+  }
+  .icon-swap-link:is(:hover, :focus-visible) .icon-swap-leading {
+    inline-size: 0;
+    margin-inline-end: calc(-1 * var(--icon-gap));
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+  .icon-swap-link:is(:hover, :focus-visible) .icon-swap-trailing {
+    inline-size: 1.05em;
+    margin-inline-start: 0;
+    opacity: 1;
   }
   .nav-letter-track {
     transition: transform 240ms cubic-bezier(.25,.73,.24,1);
@@ -893,12 +945,84 @@ h2 {
     background: Canvas;
     border-bottom: 1px solid GrayText;
   }
-  .site-header[data-scrolled]::before, .site-header[data-scrolled]::after {
+  .site-header[data-scrolled]::before, .progressive-blur {
     display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .header-apply:active, .action:active {
     transform: none;
+  }
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+    }
   }
 }
