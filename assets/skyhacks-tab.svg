@@ -1,5 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#153b49"/>
-  <circle cx="32" cy="32" r="24" fill="none" stroke="#81d8e9" stroke-width="3.6" stroke-dasharray="47 7 75 22" stroke-linecap="round" transform="rotate(-64 32 32)"/>
-  <path d="M42 23v-3l-10-6-10 6v6l20 12v6l-10 6-10-6v-3" fill="none" stroke="#fff6dc" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="14" fill="white"/>
+  <svg x="1" y="1" width="62" height="62" viewBox="46 52 430 435">
+
+
+  <g fill="none" stroke-linecap="butt">
+    <path d="M350 80 A207.5 207.5 0 0 0 64 321" stroke="#050505" stroke-width="6"/>
+    <path d="M370.5 91 A207.5 207.5 0 0 1 458.5 197" stroke="#2DB2C3" stroke-width="7.5"/>
+    <path d="M464.5 216 A207.5 207.5 0 0 1 408 417" stroke="#050505" stroke-width="6"/>
+    <path d="M70.5 340.5 A207.5 207.5 0 0 0 121.5 417" stroke="#2DB2C3" stroke-width="7.5"/>
+  </g>
+  <path fill="#050505" d="M249 132.8 Q263 124.2 276 132.2 L343 174.2 Q358.5 183.1 358.5 195.4 L358.5 212 Q358.5 229.8 341 230 Q327.6 230 324 216.4 Q322.8 205.5 314.6 200.1 L275.6 174.4 Q262.7 166.5 251 174.4 L209.7 199.1 Q199.1 205.8 210.9 213.4 L345 297.9 Q358.5 306.4 358.5 322 L358.5 342.5 Q358.5 356.2 346 364.1 L276 404 Q263.6 411.4 250.5 404 L181.6 361 Q169.4 353.7 169.4 340 L169.4 323.8 Q169.4 307.1 186.7 306.8 Q201.8 306.7 203.7 322.4 Q204.9 330.9 212.1 336.3 L251.7 360.8 Q263.4 368.6 275.7 360.9 L317.8 335.7 Q329.2 328.7 317.9 320.5 L182.8 237.1 Q169.4 228.7 169.4 213.4 L169.4 193.1 Q169.4 181.2 181.6 173.9 Z"/>
+  <g stroke="#050505" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(136.5 438.5) rotate(37) scale(.89 1)" d="M7 -8 C4 -12 -7 -13 -8 -6 C-8 -1 8 0 8 6 C8 13 -4 13 -9 8"/>
+    <path transform="translate(168 456) rotate(26) scale(.89 1)" d="M-7 -11 V11 M8 -11 L-7 2 M-1 -3 L9 11"/>
+    <path transform="translate(203 469) rotate(17) scale(.89 1)" d="M-9 -11 L0 0 L9 -11 M0 0 V11"/>
+    <path transform="translate(244.4 477.5) rotate(5) scale(.89 1)" d="M-8 -11 V11 M8 -11 V11 M-8 0 H8"/>
+    <path transform="translate(286.4 477.7) rotate(-5) scale(.89 1)" d="M-10 11 L0 -11 L10 11 M-6.4 3.5 H6.4"/>
+    <path transform="translate(325.5 469.9) rotate(-16) scale(.89 1)" d="M9 -7 C6 -12 -2 -13 -7 -8 C-12 -3 -12 5 -7 9 C-2 13 6 12 9 7"/>
+    <path transform="translate(361 455.1) rotate(-26) scale(.89 1)" d="M-7 -11 V11 M8 -11 L-7 2 M-1 -3 L9 11"/>
+    <path transform="translate(391.8 438.1) rotate(-37) scale(.89 1)" d="M7 -8 C4 -12 -7 -13 -8 -6 C-8 -1 8 0 8 6 C8 13 -4 13 -9 8"/>
+  </g>
+  </svg>
 </svg>
