@@ -1,5 +1,4 @@
 /*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */
-@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -176,6 +175,12 @@
   }
   .block {
     display: block;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
   }
   .resize {
     resize: both;
@@ -393,27 +398,13 @@ h2 {
   object-fit: cover;
   object-position: 55% 43%;
 }
-@property --dither-aperture {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 1px;
-}
 .hero-dither {
-  opacity: 0;
   pointer-events: none;
   image-rendering: pixelated;
-  background: url("assets/campus-dither.png") 55% 43% / cover no-repeat;
-  --dither-size: clamp(15rem, 27vw, 25rem);
-  mask: url("data:image/png;base64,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") calc(var(--dither-x, 50%) - var(--dither-aperture) / 2) calc(var(--dither-y, 50%) - var(--dither-aperture) / 2) / var(--dither-aperture) no-repeat;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+@media (hover: none), (prefers-reduced-motion: reduce), (forced-colors: active) {
   .hero-dither {
-    transition: --dither-aperture 270ms cubic-bezier(.45,0,.55,1), opacity 280ms ease-in;
-  }
-  .hero-media[data-dither-active] .hero-dither {
-    --dither-aperture: var(--dither-size);
-    opacity: 1;
-    transition: --dither-aperture 240ms cubic-bezier(.16,.78,.32,1), opacity 130ms ease-out;
+    display: none;
   }
 }
 .hero-content {
@@ -1234,9 +1225,6 @@ h2 {
   .hero-photo {
     object-position: 53% 43%;
   }
-  .hero-dither {
-    background-position: 53% 43%;
-  }
   .hero-sponsor {
     grid-column: 1 / -1;
     justify-self: start;
@@ -1330,12 +1318,5 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .header-sponsor:active, .action:active {
     transform: none;
-  }
-}
-@layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
-    *, ::before, ::after, ::backdrop {
-      --dither-aperture: 1px;
-    }
   }
 }
