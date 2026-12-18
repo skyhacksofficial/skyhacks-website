@@ -267,14 +267,6 @@ h2 {
   box-shadow: 0 0.25rem 0.9rem #123e4612;
   pointer-events: auto;
 }
-.site-header[data-scrolled] .nav-group {
-  background: #e9f2f3d9;
-}
-@supports (backdrop-filter: blur(12px)) {
-  .nav-group {
-    backdrop-filter: blur(12px);
-  }
-}
 .brand-mark, .nav-link {
   display: inline-flex;
   align-items: center;
@@ -496,10 +488,9 @@ h2 {
   text-wrap: pretty;
 }
 .about-statement mark {
-  padding-inline: 0.105em;
-  border-radius: 0.14em;
-  background: var(--accent);
+  background: linear-gradient(#95dce5, #95dce5) left 88% / 0 0.34em no-repeat, linear-gradient(#bcebf0, #bcebf0) left 88% / 100% 0.34em no-repeat;
   color: inherit;
+  font-weight: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -514,7 +505,7 @@ h2 {
   border-top: 1px solid var(--border);
 }
 .hackathon-story {
-  min-height: max(39rem, 107svh);
+  min-height: max(35rem, 88svh);
 }
 .collaboration-stage, .build-story {
   display: grid;
@@ -525,7 +516,7 @@ h2 {
 }
 .collaboration-stage {
   position: sticky;
-  top: clamp(4.8rem, 13svh, 7.5rem);
+  top: clamp(4.65rem, 11svh, 6.5rem);
 }
 .story-copy p {
   max-width: 42ch;
@@ -799,33 +790,28 @@ h2 {
   background: var(--accent-soft);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-content {
-    animation: scroll-arrival 600ms cubic-bezier(.2,.75,.25,1) both;
+  .hero-content, .hero-emblem {
+    animation: hero-arrival 430ms cubic-bezier(.2,.75,.25,1) both;
   }
-  .hero-emblem {
-    animation: scroll-arrival 690ms 90ms cubic-bezier(.2,.75,.25,1) both;
+  .about[data-active="true"] mark {
+    animation: about-highlight 460ms cubic-bezier(.22,.72,.24,1) both;
   }
-  :is([data-scene="details"], [data-scene="faq"])[data-active="true"] .section-heading {
-    animation: scroll-arrival 640ms cubic-bezier(.18,.75,.24,1) both;
-  }
-  .about-statement[data-in-view="true"] {
-    animation: about-focus 720ms cubic-bezier(.22,.72,.24,1) both;
-  }
-  .about-statement[data-in-view="true"] mark {
-    animation: about-highlight 540ms 720ms ease both;
+  :is([data-scene="details"], [data-scene="faq"])[data-active="true"] {
+    background: linear-gradient(var(--accent), var(--accent)) left top / 0 1px no-repeat;
+    animation: section-rule 470ms cubic-bezier(.22,.72,.24,1) both;
   }
   .cursor-word {
     transition: background-color 260ms ease, border-color 260ms ease;
   }
   .teammate {
-    transition: transform 510ms cubic-bezier(.2,1.28,.45,1), opacity 220ms ease, visibility 220ms;
+    transition: transform 360ms cubic-bezier(.2,.8,.25,1), opacity 180ms ease, visibility 180ms;
   }
   .cursor-demo[data-in-view="true"] .teammate, .cursor-demo-center:is(:has(:focus-visible), [data-comment]) .teammate {
     transition-delay: var(--arrival);
   }
   .team-comment > span {
     display: inline-block;
-    animation: scroll-arrival 420ms cubic-bezier(.2,.75,.25,1) both;
+    animation: comment-arrival 180ms ease-out both;
   }
   .terminal[data-playing="true"] .typing-caret {
     animation: caret-pulse 850ms steps(1) infinite;
@@ -836,22 +822,30 @@ h2 {
     transition-delay: var(--arrival);
   }
 }
-@keyframes scroll-arrival {
+@keyframes hero-arrival {
   from {
-    opacity: 0.3;
-    transform: translateY(0.85rem);
+    opacity: 0.85;
   }
 }
-@keyframes about-focus {
+@keyframes comment-arrival {
   from {
-    opacity: 0.55;
-    filter: blur(4px);
-    transform: translateY(0.45rem);
+    opacity: 0.65;
   }
 }
 @keyframes about-highlight {
-  from {
-    background: transparent;
+  from, to {
+    background-size: 0 0.34em, 100% 0.34em;
+  }
+  70% {
+    background-size: 100% 0.34em, 100% 0.34em;
+  }
+  to {
+    background-position: right 88%, left 88%;
+  }
+}
+@keyframes section-rule {
+  to {
+    background-size: min(100%, 8rem) 1px;
   }
 }
 @keyframes caret-pulse {
@@ -1130,9 +1124,6 @@ h2 {
   html {
     scroll-behavior: smooth;
   }
-  .nav-group {
-    transition: background-color 220ms ease;
-  }
   .hero-action .link-arrow {
     transition: transform 270ms cubic-bezier(.2,.74,.25,1);
   }
@@ -1282,10 +1273,9 @@ h2 {
   }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .site-header .nav-group, .site-header[data-scrolled] .nav-group {
+  .site-header .nav-group {
     background: Canvas;
     border-color: GrayText;
-    backdrop-filter: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
