@@ -488,11 +488,38 @@ h2 {
   text-wrap: pretty;
 }
 .about-statement mark {
-  background: linear-gradient(#95dce5, #95dce5) left 88% / 0 0.34em no-repeat, linear-gradient(#bcebf0, #bcebf0) left 88% / 100% 0.34em no-repeat;
+  background: none;
   color: inherit;
-  font-weight: inherit;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+}
+.about-statement mark span {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding-inline: 0.035em;
+}
+.about-statement mark span::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.065em 0 0.005em;
+  border-radius: 0.13em;
+  background: #65d1de;
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about {
+    min-height: max(22rem, 67svh);
+  }
+  .about-stage {
+    position: sticky;
+    top: clamp(5.75rem, 13svh, 8.5rem);
+  }
+  .about mark span::before {
+    transform: scaleX(clamp(0, calc(var(--scene-progress, 1) * 2), 1));
+    transform-origin: left center;
+  }
+  .about mark span + span::before {
+    transform: scaleX(clamp(0, calc(var(--scene-progress, 1) * 2 - 1), 1));
+  }
 }
 .about-description {
   max-width: 58ch;
@@ -506,6 +533,16 @@ h2 {
 }
 .hackathon-story {
   min-height: max(35rem, 88svh);
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 37rem) {
+  .build-story {
+    min-height: 66svh;
+    align-content: start;
+  }
+  [data-scene="details"] {
+    min-height: 58svh;
+    align-content: start;
+  }
 }
 .collaboration-stage, .build-story {
   display: grid;
@@ -793,12 +830,14 @@ h2 {
   .hero-content, .hero-emblem {
     animation: hero-arrival 430ms cubic-bezier(.2,.75,.25,1) both;
   }
-  .about[data-active="true"] mark {
-    animation: about-highlight 460ms cubic-bezier(.22,.72,.24,1) both;
-  }
-  :is([data-scene="details"], [data-scene="faq"])[data-active="true"] {
-    background: linear-gradient(var(--accent), var(--accent)) left top / 0 1px no-repeat;
-    animation: section-rule 470ms cubic-bezier(.22,.72,.24,1) both;
+  :is([data-scene="details"], [data-scene="faq"])[data-active="true"]::after {
+    width: min(100%, 8rem);
+    height: 1px;
+    inset: -1px auto auto 0;
+    border: 0;
+    background: var(--accent);
+    transform: scaleX(var(--scene-progress, 0));
+    transform-origin: left center;
   }
   .cursor-word {
     transition: background-color 260ms ease, border-color 260ms ease;
@@ -830,22 +869,6 @@ h2 {
 @keyframes comment-arrival {
   from {
     opacity: 0.65;
-  }
-}
-@keyframes about-highlight {
-  from, to {
-    background-size: 0 0.34em, 100% 0.34em;
-  }
-  70% {
-    background-size: 100% 0.34em, 100% 0.34em;
-  }
-  to {
-    background-position: right 88%, left 88%;
-  }
-}
-@keyframes section-rule {
-  to {
-    background-size: min(100%, 8rem) 1px;
   }
 }
 @keyframes caret-pulse {
@@ -1228,11 +1251,11 @@ h2 {
   }
 }
 @media (max-height: 36rem) {
-  .collaboration-stage {
+  .about-stage, .collaboration-stage {
     position: relative;
     top: auto;
   }
-  .hackathon-story {
+  .about, .hackathon-story {
     min-height: auto;
   }
 }
