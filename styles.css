@@ -228,7 +228,7 @@ h2 {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
-:is(#main, #about, #faq):focus {
+:is(#main, #about):focus {
   outline: none;
 }
 .content-width {
@@ -337,7 +337,7 @@ h2 {
 @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
   .hero-media {
     --notch-extension: 0%;
-    clip-path: shape( from 59.5% 0, hline to 75.2%, curve to 78.7% 6.9% with 78.7% 0, vline to 28.7%, curve to 83.2% 35.9% with 78.7% 35.9%, hline to 96.5%, curve to 100% 42.5% with 100% 35.9%, vline to 93%, curve to 96.4% 100% with 100% 100%, hline to calc(24.3% + var(--notch-extension)), curve to calc(21% + var(--notch-extension)) 93.5% with calc(21% + var(--notch-extension)) 100%, curve to calc(16.2% + var(--notch-extension)) 84.1% with calc(21% + var(--notch-extension)) 84.1%, hline to 3.6%, curve to 0 77.1% with 0 84.1%, vline to 35.4%, curve to 3.6% 28.6% with 0 28.6%, hline to 51.6%, curve to 55.4% 21.1% with 55.4% 28.6%, vline to 7.7%, curve to 59.5% 0 with 55.4% 0, close );
+    clip-path: shape( from 59.5% 0, hline to 75.2%, curve to 78.7% 6.9% with 78.7% 0, vline to 28.7%, curve to 83.2% 35.9% with 78.7% 35.9%, hline to 96.5%, curve to 100% 42.5% with 100% 35.9%, vline to 93%, curve to 96.4% 100% with 100% 100%, hline to calc(20.3% + var(--notch-extension)), curve to calc(17% + var(--notch-extension)) 93.5% with calc(17% + var(--notch-extension)) 100%, curve to calc(12.2% + var(--notch-extension)) 84.1% with calc(17% + var(--notch-extension)) 84.1%, hline to 3.6%, curve to 0 77.1% with 0 84.1%, vline to 35.4%, curve to 3.6% 28.6% with 0 28.6%, hline to 51.6%, curve to 55.4% 21.1% with 55.4% 28.6%, vline to 7.7%, curve to 59.5% 0 with 55.4% 0, close );
   }
 }
 .hero-photo, .hero-dither {
@@ -830,7 +830,7 @@ h2 {
   .hero-content, .hero-emblem {
     animation: hero-arrival 430ms cubic-bezier(.2,.75,.25,1) both;
   }
-  :is([data-scene="details"], [data-scene="faq"])[data-active="true"]::after {
+  [data-scene="details"][data-active="true"]::after {
     width: min(100%, 8rem);
     height: 1px;
     inset: -1px auto auto 0;
