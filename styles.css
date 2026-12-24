@@ -335,7 +335,7 @@ h2 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 75% 60% at 10% 84%, #041525a6, transparent 100%), linear-gradient(to top, #04152563, transparent 48%);
+  background: radial-gradient(ellipse 83% 50% at 26% 81%, #041525b8, #04152556 59%, transparent 100%), linear-gradient(to top, #04152563, transparent 48%);
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-media {
@@ -377,11 +377,15 @@ h2 {
 }
 .hero-title {
   margin-inline-start: -0.05em;
-  font-size: clamp(3.5rem, min(17vw, 17svh), 13rem);
-  font-weight: 620;
-  letter-spacing: -0.044em;
-  line-height: 1;
-  text-shadow: 0 0.035em 0.2em #00132359;
+  font-size: clamp(3rem, min(19vw, 6.5vw + 13svh, 26svh), 18rem);
+  font-weight: 540;
+  font-kerning: normal;
+  letter-spacing: -0.042em;
+  line-height: 0.95;
+  text-shadow: 0 0.025em 0.12em #0013234d, 0 1px 3px #00132326;
+}
+.hero-title > span {
+  letter-spacing: 0.012em;
 }
 .action {
   display: inline-flex;
@@ -427,7 +431,7 @@ h2 {
   border-radius: 3rem;
 }
 .hero-action > .action {
-  gap: clamp(0.55rem, 1.35vw, 1.25rem);
+  gap: clamp(0.85rem, 1.35vw, 1.25rem);
   min-height: clamp(3.1rem, 4.4vw, 4rem);
   padding-inline: clamp(1.4rem, 1.75vw, 1.75rem);
   border-radius: 3rem;
@@ -436,16 +440,18 @@ h2 {
   font-size: clamp(1rem, 1.28vw, 1.15rem);
   white-space: nowrap;
 }
-.hero-action:is(:hover, :focus-visible) > .action {
+@media (hover: hover) {
+  .hero-action:hover > .action {
+    background: var(--accent-hover);
+  }
+}
+.hero-action:focus-visible > .action {
   background: var(--accent-hover);
 }
 .hero-action .link-arrow {
   width: 1.15em;
   height: 1.15em;
   transform: rotate(-45deg);
-}
-.hero-action:is(:hover, :focus-visible) .link-arrow {
-  transform: rotate(0);
 }
 .hero-action:focus-visible {
   outline: none;
@@ -1140,8 +1146,18 @@ h2 {
   html {
     scroll-behavior: smooth;
   }
+  .hero-action > .action {
+    transition: gap 320ms cubic-bezier(.2,.8,.2,1), background-color 180ms ease, transform 140ms ease;
+    transform-origin: left center;
+  }
   .hero-action .link-arrow {
-    transition: transform 270ms cubic-bezier(.2,.74,.25,1);
+    transition: transform 280ms cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-action:focus-visible > .action {
+    gap: clamp(2.75rem, 4vw, 4rem);
+  }
+  .hero-action:focus-visible .link-arrow {
+    transform: rotate(0);
   }
   .nav-letter-track {
     transition: transform 240ms cubic-bezier(.25,.73,.24,1);
@@ -1155,6 +1171,12 @@ h2 {
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .hero-action:hover > .action {
+    gap: clamp(2.75rem, 4vw, 4rem);
+  }
+  .hero-action:hover .link-arrow {
+    transform: rotate(0);
+  }
   .nav-link:hover .nav-letter-track {
     transform: translateY(-50%);
     transition-delay: var(--swap-delay);
