@@ -1042,9 +1042,19 @@ h2 {
 }
 .sponsor-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(0.8rem, 2vw, 1.5rem);
   margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+}
+@media (min-width: 40rem) {
+  .sponsor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 82rem) {
+  .sponsor-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .sponsor-tier {
   padding: clamp(1.2rem, 2.6vw, 2.15rem);
