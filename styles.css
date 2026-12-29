@@ -323,7 +323,7 @@ h2 {
   color: white;
 }
 .brand-mark[data-highlighted] img {
-  filter: brightness(0) invert(1);
+  content: url("assets/skyhacks-mark-white.svg?v=2");
 }
 .nav-label {
   display: flex;
@@ -1573,8 +1573,8 @@ h2 {
     background: Highlight;
     color: HighlightText;
   }
-  .brand-mark img {
-    filter: none;
+  .brand-mark[data-highlighted] img {
+    content: normal;
   }
 }
 @media (prefers-reduced-motion: reduce) {
